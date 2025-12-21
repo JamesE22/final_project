@@ -1,186 +1,70 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-
-// Ionic standalone components
-import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-  IonList,
-  IonItem,
-  IonLabel,
-  IonButton
-} from '@ionic/angular/standalone';
+import { IonicModule, ModalController } from '@ionic/angular';
+import { add } from 'ionicons/icons';
+import { AddModalComponent } from '../add-modal/add-modal.component';
 
 @Component({
   standalone: true,
   selector: 'app-home',
-  templateUrl: 'home.page.html',
-  styleUrls: ['home.page.scss'],
-
-  // Import components needed by this page
+  templateUrl: './home.page.html',
+  styleUrls: ['./home.page.scss'],
   imports: [
     CommonModule,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    IonList,
-    IonItem,
-    IonLabel,
-    IonButton
+    IonicModule,
+    AddModalComponent
   ]
 })
 export class HomePage {
+  addIcon = add;
+  recipes: any[] = [];
 
-  // Default recipes (used only if localStorage is empty)
-  hardCodedRecipes: any[] = [
+  hardCodedRecipes = [
     {
       title: 'Spaghetti Bolognese',
-      ingredients: 'Spaghetti, ground beef, tomato sauce, onions, garlic, olive oil, salt, pepper',
-      steps: '1. Cook spaghetti. 2. Sauté onions and garlic. 3. Add beef. 4. Add sauce.'
+      ingredients: 'Spaghetti\nGround beef\nTomato sauce\nGarlic\nOnion',
+      steps: '1. Boil pasta\n2. Cook beef\n3. Add sauce\n4. Serve'
     },
     {
       title: 'Pancakes',
-      ingredients: 'Flour, milk, eggs, sugar, baking powder, salt, butter',
-      steps: '1. Mix ingredients. 2. Cook on skillet.'
+      ingredients: 'Flour\nEggs\nMilk\nSugar\nButter',
+      steps: '1. Mix\n2. Cook\n3. Flip\n4. Serve'
     },
     {
       title: 'Caesar Salad',
-      ingredients: 'Lettuce, croutons, parmesan, dressing',
-      steps: '1. Chop lettuce. 2. Mix everything.'
+      ingredients: 'Lettuce\nChicken\nCroutons\nParmesan\nDressing',
+      steps: '1. Grill chicken\n2. Toss salad\n3. Add dressing'
     }
   ];
 
-  // Recipes shown on the home page
-  recipes: any[] = [];
+  constructor(private router: Router, private modalCtrl: ModalController) {}
 
-  // Router used for page navigation
-  constructor(private router: Router) {}
-
-  // Runs every time page becomes active
   ionViewWillEnter() {
-
-    // Get recipes from localStorage
-    let storedRecipes = JSON.parse(
-      localStorage.getItem('recipes') || '[]'
-    );
-
-    // If no stored recipes, use hard-coded ones
-    if (storedRecipes.length === 0) {
-      storedRecipes = [...this.hardCodedRecipes];
-      localStorage.setItem(
-        'recipes',
-        JSON.stringify(storedRecipes)
-      );
+    let stored = JSON.parse(localStorage.getItem('recipes') || '[]');
+    if (stored.length === 0) {
+      stored = [...this.hardCodedRecipes];
+      localStorage.setItem('recipes', JSON.stringify(stored));
     }
-
-    // Assign recipes to display
-    this.recipes = storedRecipes;
+    this.recipes = stored;
   }
 
-  // Navigate to recipe detail page
   openRecipe(index: number) {
     this.router.navigate(['/recipe', index]);
   }
 
-  // Navigate to add recipe page
-  goAdd() {
-    this.router.navigate(['/add']);
-  }
-}
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
+  async openAddModal() {
+    const modal = await this.modalCtrl.create({
+      component: AddModalComponent
+    });
 
-// Ionic standalone components
-import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
-  IonContent,
-  IonList,
-  IonItem,
-  IonLabel,
-  IonButton
-} from '@ionic/angular/standalone';
+    await modal.present();
 
-@Component({
-  standalone: true,
-  selector: 'app-home',
-  templateUrl: 'home.page.html',
-  styleUrls: ['home.page.scss'],
-
-  // Import components needed by this page
-  imports: [
-    CommonModule,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
-    IonContent,
-    IonList,
-    IonItem,
-    IonLabel,
-    IonButton
-  ]
-})
-export class HomePage {
-
-  // Default recipes (used only if localStorage is empty)
-  hardCodedRecipes: any[] = [
-    {
-      title: 'Spaghetti Bolognese',
-      ingredients: 'Spaghetti, ground beef, tomato sauce, onions, garlic, olive oil, salt, pepper',
-      steps: '1. Cook spaghetti. 2. Sauté onions and garlic. 3. Add beef. 4. Add sauce.'
-    },
-    {
-      title: 'Pancakes',
-      ingredients: 'Flour, milk, eggs, sugar, baking powder, salt, butter',
-      steps: '1. Mix ingredients. 2. Cook on skillet.'
-    },
-    {
-      title: 'Caesar Salad',
-      ingredients: 'Lettuce, croutons, parmesan, dressing',
-      steps: '1. Chop lettuce. 2. Mix everything.'
+    // ✅ Corrected logic to get recipe from modal
+    const result = await modal.onDidDismiss();
+    if (result.data) {
+      this.recipes.push(result.data); // add new recipe
+      localStorage.setItem('recipes', JSON.stringify(this.recipes)); // save persistently
     }
-  ];
-
-  // Recipes shown on the home page
-  recipes: any[] = [];
-
-  // Router used for page navigation
-  constructor(private router: Router) {}
-
-  // Runs every time page becomes active
-  ionViewWillEnter() {
-
-    // Get recipes from localStorage
-    let storedRecipes = JSON.parse(
-      localStorage.getItem('recipes') || '[]'
-    );
-
-    // If no stored recipes, use hard-coded ones
-    if (storedRecipes.length === 0) {
-      storedRecipes = [...this.hardCodedRecipes];
-      localStorage.setItem(
-        'recipes',
-        JSON.stringify(storedRecipes)
-      );
-    }
-
-    // Assign recipes to display
-    this.recipes = storedRecipes;
-  }
-
-  // Navigate to recipe detail page
-  openRecipe(index: number) {
-    this.router.navigate(['/recipe', index]);
-  }
-
-  // Navigate to add recipe page
-  goAdd() {
-    this.router.navigate(['/add']);
   }
 }

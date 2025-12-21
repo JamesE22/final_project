@@ -1,49 +1,21 @@
 <ion-header>
   <ion-toolbar>
-
-    <!-- App title displayed at the top -->
-    <ion-title class="page-title">
-      Cookbook
-    </ion-title>
-
-    <!-- Button to go to Add Recipe page -->
-    <ion-button
-      slot="end"
-      class="add-button"
-      (click)="goAdd()"
-    >
-      Add
-    </ion-button>
-
+    <ion-title>Cookbook</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<!-- MAIN CONTENT -->
 <ion-content>
-
-  <!-- List container for recipes -->
   <ion-list>
-
-    <!-- Loop through recipes array -->
-    <!-- r = recipe object -->
-    <!-- i = index, used for navigation -->
-    <ion-item
-      *ngFor="let r of recipes; let i = index"
-      class="recipe-item"
-      (click)="openRecipe(i)"
-    >
-
-      <!-- Display recipe title -->
-      <ion-label>
-        {{ r.title }}
-      </ion-label>
-
+    <ion-item *ngFor="let r of recipes; let i = index" (click)="openRecipe(i)">
+      <ion-label>{{ r.title }}</ion-label>
     </ion-item>
   </ion-list>
 
-  <!-- Message shown if there are no recipes -->
-  <p *ngIf="recipes.length === 0">
-    No recipes yet. Click "Add" to create one!
-  </p>
+  <p *ngIf="recipes.length === 0">No recipes yet. Tap + to add one!</p>
 
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="openAddModal()">
+      <ion-icon [icon]="addIcon"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

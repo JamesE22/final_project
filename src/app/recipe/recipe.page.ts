@@ -1,83 +1,111 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-
-// Ionic components
 import {
   IonHeader,
   IonToolbar,
   IonTitle,
   IonContent,
-  IonButton,
   IonButtons,
-  IonBackButton
+  IonBackButton,
+  IonFab,
+  IonFabButton,
+  IonIcon,
+  AlertController,
+  ModalController,
+  IonButton
 } from '@ionic/angular/standalone';
+import { trash, createOutline } from 'ionicons/icons';
+import { AddModalComponent } from '../add-modal/add-modal.component';
 
 @Component({
   standalone: true,
   selector: 'app-recipe',
-  templateUrl: 'recipe.page.html',
-  styleUrls: ['recipe.page.scss'],
+  templateUrl: './recipe.page.html',
+  styleUrls: ['./recipe.page.scss'],
   imports: [
     CommonModule,
     IonHeader,
     IonToolbar,
     IonTitle,
     IonContent,
-    IonButton,
     IonButtons,
-    IonBackButton
+    IonBackButton,
+    IonFab,
+    IonFabButton,
+    IonIcon,
+    IonButton,
+    AddModalComponent
   ]
 })
 export class RecipePage {
-
-  // Selected recipe object
-  recipe: any;
-
-  // Index of recipe in array
-  id: number = 0;
+  public recipe: any;              // Recipe object
+  public id: number = 0;           // Index in array
+  public trashIcon = trash;        // Trash icon
+  public editIcon = createOutline; // Pencil/edit icon
 
   constructor(
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private alertController: AlertController,
+    private modalCtrl: ModalController
   ) {}
 
-  // Load recipe when page opens
   ionViewWillEnter() {
-
-    // Get stored recipes
-    const storedRecipes = JSON.parse(
-      localStorage.getItem('recipes') || '[]'
-    );
-
-    // Get recipe index from URL
-    this.id = Number(
-      this.route.snapshot.paramMap.get('id')
-    );
-
-    // Assign recipe if exists
+    const storedRecipes = JSON.parse(localStorage.getItem('recipes') || '[]');
+    this.id = Number(this.route.snapshot.paramMap.get('id'));
     this.recipe = storedRecipes[this.id] || null;
   }
 
-  // Delete selected recipe
-  delete() {
-
+  // Delete with confirmation
+  async delete() {
     if (!this.recipe) return;
 
-    const storedRecipes = JSON.parse(
-      localStorage.getItem('recipes') || '[]'
-    );
+    const alert = await this.alertController.create({
+      header: 'Confirm Delete',
+      message: `Are you sure you want to delete "${this.recipe.title}"?`,
+      buttons: [
+        { text: 'Cancel', role: 'cancel' },
+        {
+          text: 'Delete',
+          role: 'destructive',
+          handler: () => this.confirmDelete()
+        }
+      ]
+    });
 
-    // Remove recipe by index
+    await alert.present();
+  }
+
+  private confirmDelete() {
+    const storedRecipes = JSON.parse(localStorage.getItem('recipes') || '[]');
     storedRecipes.splice(this.id, 1);
-
-    // Update storage
-    localStorage.setItem(
-      'recipes',
-      JSON.stringify(storedRecipes)
-    );
-
-    // Navigate back to home
+    localStorage.setItem('recipes', JSON.stringify(storedRecipes));
     this.router.navigate(['/home']);
+  }
+
+  // Edit recipe using modal
+  async edit() {
+    if (!this.recipe) return;
+
+    const modal = await this.modalCtrl.create({
+      component: AddModalComponent,
+      componentProps: {
+        titleText: 'Edit Recipe',      // Dynamic modal header
+        title: this.recipe.title,
+        ingredients: this.recipe.ingredients,
+        steps: this.recipe.steps
+      }
+    });
+
+    await modal.present();
+
+    const result = await modal.onDidDismiss();
+    if (result.data) {
+      const storedRecipes = JSON.parse(localStorage.getItem('recipes') || '[]');
+      storedRecipes[this.id] = result.data;
+      localStorage.setItem('recipes', JSON.stringify(storedRecipes));
+      this.recipe = result.data; // Update page immediately
+    }
   }
 }

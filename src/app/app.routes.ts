@@ -11,10 +11,6 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'add',
-    loadComponent: () => import('./add/add.page').then( m => m.AddPage)
-  },
-  {
   path: 'recipe/:id',
   loadComponent: () => import('./recipe/recipe.page').then(m => m.RecipePage)
   }

@@ -1,11 +1,9 @@
-/* Title styling */
 .page-title {
   font-size: 24px;
   font-weight: bold;
   margin-bottom: 10px;
 }
 
-/* Individual recipe item styling */
 .recipe-item {
   padding: 5px;
   border-radius: 8px;
@@ -13,7 +11,19 @@
   margin-bottom: 10px;
 }
 
-/* Add button spacing */
-.add-button {
-  margin: 20px;
+/* Floating plus button at bottom right */
+.fab-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  --background: #e07a5f;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
 }

@@ -9,3 +9,10 @@ h2 {
 ion-button {
   margin-top: 20px;
 }
+/* Stack FABs vertically */
+.fab-stack {
+  display: flex;
+  flex-direction: column; /* top to bottom: delete on top, edit below */
+  gap: 12px; /* spacing between buttons */
+}
+
