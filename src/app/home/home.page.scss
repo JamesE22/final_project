@@ -1,29 +1,26 @@
 .page-title {
   font-size: 24px;
-  font-weight: bold;
+  font-weight: 700;
   margin-bottom: 10px;
+  letter-spacing: 0.5px;
 }
 
 .recipe-item {
-  padding: 5px;
-  border-radius: 8px;
-  background: #535151;
-  margin-bottom: 10px;
+  --background: #3ca556b9;          
+  border: 1.5px solid #4db96f;      
+  border-radius: 12px;
+  margin-bottom: 12px;
+
+  padding: 8px;
+
+  
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Floating plus button at bottom right */
-.fab-button {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  font-size: 32px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  --background: #e07a5f;
-  color: #fff;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+
+.recipe-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }

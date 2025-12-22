@@ -3,19 +3,25 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/home"></ion-back-button>
     </ion-buttons>
-    <ion-title>{{ recipe?.title || 'Recipe' }}</ion-title>
+    <ion-title class="page-title">{{ recipe?.title || 'Recipe' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content class="ion-padding">
   <ng-container *ngIf="recipe; else notFound">
-    <h2>Ingredients:</h2>
-    <p>{{ recipe.ingredients }}</p>
 
-    <h2>Steps:</h2>
-    <p>{{ recipe.steps }}</p>
+    <div class="card-section">
+      <h2>Ingredients</h2>
+      <p>{{ recipe.ingredients }}</p>
+    </div>
 
-    <!-- FABs stacked bottom-right: Delete on top, Edit below -->
+    <div class="card-section">
+      <h2>Steps</h2>
+      <div *ngFor="let step of recipe.steps.split('\n'); let i = index" class="step-item">
+        <span class="step-number">{{ i + 1 }}.</span> {{ step }}
+      </div>
+    </div>
+
     <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="fab-stack">
       <ion-fab-button color="danger" (click)="delete()">
         <ion-icon [icon]="trashIcon"></ion-icon>
@@ -25,9 +31,13 @@
         <ion-icon [icon]="editIcon"></ion-icon>
       </ion-fab-button>
     </ion-fab>
+
   </ng-container>
 
   <ng-template #notFound>
-    <p>Recipe not found.</p>
+    <div class="empty-state ion-text-center ion-padding">
+      <ion-icon name="alert-circle-outline" size="large"></ion-icon>
+      <p>Recipe not found.</p>
+    </div>
   </ng-template>
 </ion-content>

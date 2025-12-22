@@ -1,0 +1,33 @@
+.modal-header {
+  --background: #3ca556;
+  color: #ffffff;
+}
+
+.input-item {
+  margin-bottom: 15px;
+  --background: #37e963b9;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 2px 6px rgba(255, 255, 255, 0.1);
+}
+
+ion-input {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  color: #ffffff;
+  height: 40px;
+}
+
+ion-textarea {
+  --padding-start: 8px;
+  --padding-end: 8px;
+  color: #ffffff;
+  min-height: 150px; /* bigger textarea */
+  font-size: 16px;
+}
+
+ion-button[color="success"] {
+  --border-radius: 10px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}

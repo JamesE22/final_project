@@ -1,21 +1,42 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Cookbook</ion-title>
+    <ion-title class="page-title">Cookbook</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
-  <ion-list>
-    <ion-item *ngFor="let r of recipes; let i = index" (click)="openRecipe(i)">
-      <ion-label>{{ r.title }}</ion-label>
+<ion-content class="ion-padding">
+
+  <ion-list *ngIf="recipes.length > 0" lines="none">
+    <ion-item
+      class="recipe-item"
+      *ngFor="let r of recipes; let i = index"
+      (click)="openRecipe(i)"
+      button
+    >
+      <ion-label>
+        <h2>{{ r.title }}</h2>
+      </ion-label>
+
+      <ion-button
+        fill="clear"
+        slot="end"
+        (click)="openEditModal(r, i); $event.stopPropagation()"
+      >
+        <ion-icon [icon]="editIcon"></ion-icon>
+      </ion-button>
     </ion-item>
   </ion-list>
 
-  <p *ngIf="recipes.length === 0">No recipes yet. Tap + to add one!</p>
+  <div class="empty-state ion-text-center ion-padding" *ngIf="recipes.length === 0">
+    <ion-icon name="restaurant-outline" size="large"></ion-icon>
+    <p>No recipes yet</p>
+    <small>Tap + to add your first recipe</small>
+  </div>
 
   <ion-fab vertical="bottom" horizontal="end" slot="fixed">
-    <ion-fab-button (click)="openAddModal()">
+    <ion-fab-button color="success" (click)="openAddModal()">
       <ion-icon [icon]="addIcon"></ion-icon>
     </ion-fab-button>
   </ion-fab>
+
 </ion-content>

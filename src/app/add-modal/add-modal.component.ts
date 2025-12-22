@@ -1,5 +1,4 @@
-// add-modal.component.ts
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { IonicModule, ModalController } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 
@@ -11,9 +10,12 @@ import { FormsModule } from '@angular/forms';
   imports: [IonicModule, FormsModule]
 })
 export class AddModalComponent {
-  title = '';
-  ingredients = '';
-  steps = '';
+
+  @Input() titleText: string = 'Add recipe';
+
+  @Input() title: string = '';
+  @Input() ingredients: string = '';
+  @Input() steps: string = '';
 
   constructor(private modalCtrl: ModalController) {}
 
@@ -27,6 +29,6 @@ export class AddModalComponent {
       ingredients: this.ingredients,
       steps: this.steps
     };
-    this.modalCtrl.dismiss(recipe); // send data back to HomePage
+    this.modalCtrl.dismiss(recipe);
   }
 }

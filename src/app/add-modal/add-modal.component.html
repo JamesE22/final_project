@@ -1,7 +1,6 @@
 <ion-header>
-  <ion-toolbar>
-    <ion-title>Add Recipe</ion-title>
-
+  <ion-toolbar class="modal-header">
+    <ion-title>{{ titleText }}</ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="close()">Close</ion-button>
     </ion-buttons>
@@ -10,27 +9,26 @@
 
 <ion-content class="ion-padding">
 
-  <ion-input
-    placeholder="Title"
-    [(ngModel)]="title">
-  </ion-input>
+  <ion-item class="input-item">
+    <ion-label position="stacked">Title</ion-label>
+    <ion-input [(ngModel)]="title" placeholder="Recipe Title"></ion-input>
+  </ion-item>
 
-  <ion-textarea
-    placeholder="Ingredients"
-    [(ngModel)]="ingredients">
-  </ion-textarea>
+  <ion-item class="input-item">
+    <ion-label position="stacked">Ingredients</ion-label>
+    <ion-textarea [(ngModel)]="ingredients" placeholder="List ingredients"></ion-textarea>
+  </ion-item>
 
-  <ion-textarea
-    placeholder="Steps"
-    [(ngModel)]="steps">
-  </ion-textarea>
+  <ion-item class="input-item">
+    <ion-label position="stacked">Steps</ion-label>
+    <ion-textarea [(ngModel)]="steps" placeholder="Cooking steps"></ion-textarea>
+  </ion-item>
 
   <ion-button
     expand="block"
-    color="primary"
+    color="success"
     (click)="save()"
-    [disabled]="!title || !ingredients || !steps">
-    Save Recipe
+    [disabled]="!title || !ingredients || !steps"
+  >
+    Save
   </ion-button>
-
-</ion-content>

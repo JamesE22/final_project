@@ -39,10 +39,10 @@ import { AddModalComponent } from '../add-modal/add-modal.component';
   ]
 })
 export class RecipePage {
-  public recipe: any;              // Recipe object
-  public id: number = 0;           // Index in array
-  public trashIcon = trash;        // Trash icon
-  public editIcon = createOutline; // Pencil/edit icon
+  public recipe: any;
+  public id: number = 0;
+  public trashIcon = trash;
+  public editIcon = createOutline;
 
   constructor(
     private route: ActivatedRoute,
@@ -57,7 +57,6 @@ export class RecipePage {
     this.recipe = storedRecipes[this.id] || null;
   }
 
-  // Delete with confirmation
   async delete() {
     if (!this.recipe) return;
 
@@ -84,14 +83,13 @@ export class RecipePage {
     this.router.navigate(['/home']);
   }
 
-  // Edit recipe using modal
   async edit() {
     if (!this.recipe) return;
 
     const modal = await this.modalCtrl.create({
       component: AddModalComponent,
       componentProps: {
-        titleText: 'Edit Recipe',      // Dynamic modal header
+        titleText: 'Edit Recipe',
         title: this.recipe.title,
         ingredients: this.recipe.ingredients,
         steps: this.recipe.steps
@@ -105,7 +103,7 @@ export class RecipePage {
       const storedRecipes = JSON.parse(localStorage.getItem('recipes') || '[]');
       storedRecipes[this.id] = result.data;
       localStorage.setItem('recipes', JSON.stringify(storedRecipes));
-      this.recipe = result.data; // Update page immediately
+      this.recipe = result.data;
     }
   }
 }

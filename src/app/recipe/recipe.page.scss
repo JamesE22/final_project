@@ -1,18 +1,75 @@
-/* Section title style */
-h2 {
-  margin-top: 20px;
-  font-size: 20px;
-  font-weight: bold;
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff; /* Black title text */
 }
 
-/* Button spacing */
-ion-button {
-  margin-top: 20px;
+/* Card style for sections */
+.card-section {
+  background: #37d67c;
+  padding: 16px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  color: #ffffff; /* Make all text inside card black by default */
 }
-/* Stack FABs vertically */
+
+.card-section h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #000000; /* Black heading text */
+}
+
+.card-section p {
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-line;
+  color: #000000; /* Black paragraph text */
+}
+
+/* Steps list styling */
+.step-item {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background: #37d67c;
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-start;
+  color: #000000; /* Black step text */
+}
+
+.step-number {
+  font-weight: bold;
+  margin-right: 6px;
+  color: #000000; /* Black number text */
+}
+
+/* FAB Stack */
 .fab-stack {
   display: flex;
-  flex-direction: column; /* top to bottom: delete on top, edit below */
-  gap: 12px; /* spacing between buttons */
+  flex-direction: column;
+  gap: 12px;
 }
 
+.fab-stack ion-fab-button {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fab-stack ion-fab-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Empty state */
+.empty-state ion-icon {
+  color: #37d67c;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-weight: 600;
+  margin: 6px 0;
+  color: #000000; /* Black empty state text */
+}
